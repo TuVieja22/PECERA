@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>AquaCare IoT - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-fish-fins"></i> AquaCare <span>IoT</span>
+        </div>
+        <div class="status-badge">
+            <i class="fa-solid fa-wifi"></i> Sistema En Línea
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="section-title">
+            <h2>Monitoreo en Tiempo Real</h2>
+            <p>Última actualización: <span id="last-update">Justo ahora</span></p>
+        </div>
+
+        <section class="dashboard-grid">
+            <div class="card sensor-card">
+                <div class="card-icon temp-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                <div class="card-info">
+                    <h3>Temperatura</h3>
+                    <h2 id="temp-val">25.4 °C</h2>
+                    <p class="status-ok">Estado Óptimo</p>
+                </div>
+            </div>
+
+            <div class="card sensor-card">
+                <div class="card-icon water-icon"><i class="fa-solid fa-water"></i></div>
+                <div class="card-info">
+                    <h3>Nivel de Agua</h3>
+                    <h2 id="level-val">Normal</h2>
+                    <p class="status-ok">Sensor sumergido</p>
+                </div>
+            </div>
+
+            <div class="card sensor-card">
+                <div class="card-icon ph-icon"><i class="fa-solid fa-vial"></i></div>
+                <div class="card-info">
+                    <h3>Calidad (pH)</h3>
+                    <h2 id="ph-val">7.2</h2>
+                    <p class="status-warning">Revisar pronto</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-title" style="margin-top: 40px;">
+            <h2>Panel de Control</h2>
+        </div>
+
+        <section class="controls-grid">
+            <div class="card control-card">
+                <i class="fa-solid fa-bowl-food" style="font-size: 2rem; color: #0a9396; margin-bottom: 15px;"></i>
+                <h3>Alimentador Automático</h3>
+                <p>Próxima comida en: 4h 30m</p>
+                <button id="btn-feed" class="btn primary-btn">Alimentar Ahora</button>
+            </div>
+
+            <div class="card control-card">
+                <i class="fa-solid fa-power-off" style="font-size: 2rem; color: #ee9b00; margin-bottom: 15px;"></i>
+                <h3>Calefactor</h3>
+                <p>Estado actual: Apagado</p>
+                <button id="btn-heater" class="btn secondary-btn">Encender Manualmente</button>
+            </div>
+
+            <div class="card control-card">
+                <i class="fa-solid fa-plane-departure" style="font-size: 2rem; color: #94d2bd; margin-bottom: 15px;"></i>
+                <h3>Modo Vacaciones</h3>
+                <p>Automatización total activada</p>
+                <label class="switch">
+                    <input type="checkbox" id="toggle-vacation">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
